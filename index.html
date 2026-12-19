@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yashpalsinh Thakor | AI/ML &amp; Computer Vision Engineer</title>
+<script>
+const root = document.documentElement;
+const preference = matchMedia('(prefers-color-scheme: dark)');
+let choice;
+try { choice = localStorage.getItem('theme'); } catch {}
+function applyTheme() {
+  root.dataset.theme = choice || (preference.matches ? 'dark' : 'light');
+}
+applyTheme();
+preference.addEventListener('change', applyTheme);
+</script>
+<style>
+* {box-sizing:border-box}
+:root {
+  color-scheme:light;
+  --bg:#edf3f8; --paper:white; --ink:#101e32; --muted:#506076;
+  --line:#dce5ee; --soft:#f4f8fc; --accent:#1559be; --button:#185ee1;
+}
+[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#080f1c; --paper:#111e31; --ink:#f4f8ff; --muted:#b3c1d6;
+  --line:#2c3e56; --soft:#1a2a40; --accent:#82bbff; --button:#2264df;
+}
+body {
+  margin:0; min-height:100vh; min-height:100svh; padding:24px 14px;
+  display:grid; place-items:center; background:var(--bg); color:var(--ink);
+  font:16px/1.55 "Segoe UI",system-ui,sans-serif;
+}
+main {
+  width:min(100%,520px); background:var(--paper); border-radius:26px;
+  overflow:hidden; box-shadow:0 22px 65px #071c3b1c,0 2px 6px #071c3b0a;
+  text-align:center;
+}
+header {height:150px; position:relative; background:linear-gradient(125deg,#061634,#0c3269 60%,#071a40)}
+canvas {display:block;width:100%;height:100%}
+button,a {
+  font:inherit; font-size:14px; font-weight:600; color:inherit; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  text-decoration:none; border:1px solid var(--line); background:transparent;
+  border-radius:12px; min-height:46px;
+}
+button:hover,a:hover {filter:brightness(1.12); border-color:var(--accent)}
+a:hover {background:var(--soft);color:var(--accent)}
+:focus-visible {outline:3px solid #39baff;outline-offset:3px}
+svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mode {position:absolute;top:16px;right:16px;width:42px;min-height:42px;border-radius:50%;background:#071830cc;color:white;border-color:#ffffff50}
+[data-theme=light] .sun,[data-theme=dark] .moon {display:none}
+section {padding:0 clamp(16px,6vw,38px) 34px}
+.avatar {
+  position:relative; margin:-52px auto 15px; width:104px;height:104px;
+  display:grid;place-items:center;border-radius:50%;border:5px solid var(--paper);
+  background:linear-gradient(145deg,#368eff,#184ada 75%);color:white;
+  font-size:36px;font-weight:750;letter-spacing:-2px;
+}
+h1 {margin:0;font-size:clamp(24px,6.8vw,33px);letter-spacing:-.045em;line-height:1.24}
+.role {margin:5px 0 0;font-weight:600;color:var(--accent);font-size:clamp(15px,4vw,18px)}
+.bio {margin:16px auto 19px;color:var(--muted);max-width:390px;text-wrap:balance}
+ul {list-style:none;margin:0;padding:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+li {display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--soft);border:1px solid var(--line);border-radius:30px;font-size:13px;font-weight:600}
+li svg {width:16px;height:16px;stroke:none}
+nav {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 12px;border-top:1px solid var(--line);padding-top:24px}
+#copy {color:white;background:var(--button);border:0;width:100%;min-height:50px;font-size:16px}
+#toast {position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:24px;box-shadow:0 4px 20px #0002}
+#toast:empty {padding:0}
+#manual {width:100%;margin-top:12px;font:inherit}
+@media(max-width:410px){
+  nav {gap:6px} a {flex-direction:column;gap:3px;padding:8px 0;font-size:13px}
+  li {padding:5px 8px} ul {gap:5px} header {height:128px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <canvas aria-hidden="true"></canvas>
+    <button id="mode" aria-label="Dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="moon" d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      </svg>
+    </button>
+  </header>
+  <section aria-labelledby="name">
+    <div class="avatar" aria-hidden="true">YT</div>
+    <h1 id="name">Yashpalsinh Thakor</h1>
+    <p class="role">AI/ML &amp; Computer Vision Engineer</p>
+    <p class="bio">Building deep learning pipelines, computer vision systems, and fast Python/FastAPI inference services from Vadodara, India.</p>
+    <ul aria-label="Technical skills">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path id="snake" fill="#3776ab" d="M12 1Q6 1 6 4v3h6v1H4Q1 8 1 13t4 5v-3q0-4 4-4h6q3 0 3-3V4q0-3-6-3M9 3a1 1 0 1 1 0 2 1 1 0 1 1 0-2" fill-rule="evenodd"/><path fill="#ffbe22" transform="rotate(180 12 12)" d="M12 1Q6 1 6 4v3h6v1H4Q1 8 1 13t4 5v-3q0-4 4-4h6q3 0 3-3V4q0-3-6-3M9 3a1 1 0 1 1 0 2 1 1 0 1 1 0-2" fill-rule="evenodd"/></svg>Python</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="#ee4c2c" stroke-width="3" d="M12 2 5.8 8.2a8.5 8.5 0 1 0 12.4 0"/><circle fill="#ee4c2c" cx="16" cy="5" r="1.7"/></svg>PyTorch</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="#009688" cx="12" cy="12" r="12"/><path fill="white" d="M14 2 5 14h6l-1 8 9-12h-6Z"/></svg>FastAPI</li>
+    </ul>
+    <nav aria-label="Profiles">
+      <a href="https://github.com/Thakor-Yashpal" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-4q0-1 .6-2C4 15.5 3 13 3 10q0-2 1.7-4Q4 4 5 2q2 0 4 1.5a14 14 0 0 1 6 0Q17 2 19 2q1 2 .3 4Q21 8 21 10q0 5-6.6 6 .6 1 .6 2v4M9 20c-6 1-4-3-7-3"/></svg>GitHub
+      </a>
+      <a href="https://thakor-yashpal.github.io/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>Portfolio
+      </a>
+      <a href="https://www.kaggle.com/yashpalthakor" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M6 2v20m0-6 10-9m-6 6 8 9"/></svg>Kaggle
+      </a>
+    </nav>
+    <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Copy Email</button>
+    <input id="manual" aria-label="Select and copy email manually" readonly hidden>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const mode = document.querySelector('#mode');
+function syncButton() {
+  mode.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+}
+syncButton();
+preference.addEventListener('change', syncButton);
+mode.onclick = () => {
+  choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  syncButton();
+  try { localStorage.setItem('theme', choice); } catch {}
+};
+
+const email = 'thakoryashpal755@gmail.com';
+const manual = document.querySelector('#manual');
+const toast = document.querySelector('#toast');
+let timer;
+document.querySelector('#copy').onclick = async function () {
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(email);
+    copied = true;
+  } catch {
+    manual.value = email;
+    manual.hidden = false;
+    manual.focus();
+    manual.select();
+    try { copied = document.execCommand('copy'); } catch {}
+    if (copied) this.focus();
+  }
+  manual.hidden = copied;
+  clearTimeout(timer);
+  toast.textContent = copied ? 'Copied!' : 'Copy the selected address manually';
+  timer = setTimeout(() => toast.textContent = '', copied ? 1800 : 3200);
+};
+
+// Draw a dotted wave across the cover at the screen's pixel density.
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+new ResizeObserver(() => {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * devicePixelRatio;
+  canvas.height = h * devicePixelRatio;
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  for (let row = 0; row < 36; row++) {
+    const t = row / 35;
+    ctx.fillStyle = 'hsla(' + (184 + 44*t) + ',100%,70%,' + (0.95 - t*.74) + ')';
+    for (let x = 0; x < w; x += 5) {
+      const u = x / w;
+      const y = h*(.39 + .57*t + .18*Math.sin(8*u - 3*t - 2.6) + .055*Math.cos(15*u + 4*t));
+      ctx.beginPath();
+      ctx.arc(x,y,1.15-.46*t,0,Math.PI*2);
+      ctx.fill();
+    }
+  }
+}).observe(canvas);
+</script>
+</body>
+</html>
